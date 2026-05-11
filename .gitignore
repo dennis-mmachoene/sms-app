@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.log
+.env
+.DS_Store
+uploads/
+*/uploads/
+.idea/
+.vscode/
+coverage/

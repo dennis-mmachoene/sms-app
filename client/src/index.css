@@ -1,0 +1,256 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────────
+   Lesedi — Refined Institutional Modernism
+   ──────────────────────────────────────────────────────────────── */
+
+@layer base {
+  :root {
+    /* Live design tokens (used for ad-hoc styling outside tailwind) */
+    --color-ink: #0F1320;
+    --color-ink-soft: #1F2436;
+    --color-parchment: #FAF7F0;
+    --color-gold: #C8A96A;
+    --color-gold-soft: #DBBE6E;
+
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'kern', 'liga', 'cv11';
+  }
+
+  /* Refined headings — DM Serif everywhere we want presence */
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: "DM Serif Display", Georgia, serif;
+    letter-spacing: -0.015em;
+    font-weight: 400;
+  }
+
+  /* Numeric tabular — for amounts, IDs, counters */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
+  }
+
+  /* Selection */
+  ::selection {
+    background-color: rgba(200, 169, 106, 0.35);
+    color: #0F1320;
+  }
+
+  /* Scrollbar (subtle) */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(15, 19, 32, 0.18);
+    border-radius: 6px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(15, 19, 32, 0.28);
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background: rgba(244, 239, 227, 0.15);
+    background-clip: content-box;
+  }
+
+  /* Disable iOS safari auto zoom on focus */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  @media (min-width: 768px) {
+
+    input,
+    select,
+    textarea {
+      font-size: 14px;
+    }
+  }
+
+  /* Focus rings — gold */
+  :focus-visible {
+    outline: 2px solid #C8A96A;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+
+  /* ─── Eyebrow / kicker text ───────────────────────────── */
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-eyebrow text-ink-400 dark:text-ink-300;
+  }
+
+  /* ─── Card surfaces ───────────────────────────────────── */
+  .card {
+    @apply bg-white dark:bg-ink-800 border border-ink-100 dark:border-ink-700 rounded-xl shadow-card;
+  }
+
+  .card-flush {
+    @apply bg-parchment-50 dark:bg-ink-800/50 border border-ink-100/50 dark:border-ink-700/50 rounded-xl;
+  }
+
+  /* ─── Buttons ─────────────────────────────────────────── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-medium text-sm px-4 py-2.5 rounded-lg transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2;
+    min-height: 44px;
+  }
+
+  .btn-primary {
+    @apply btn bg-ink-900 text-white hover:bg-ink-800 active:bg-ink-950 dark:bg-gold-400 dark:text-ink-900 dark:hover:bg-gold-300;
+  }
+
+  .btn-gold {
+    @apply btn bg-gold-400 text-ink-900 hover:bg-gold-300 shadow-sm hover:shadow-md;
+  }
+
+  .btn-secondary {
+    @apply btn bg-parchment-200 text-ink-800 hover:bg-parchment-300 dark:bg-ink-700 dark:text-parchment-100 dark:hover:bg-ink-600;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-ink-700 hover:bg-parchment-200 dark:text-parchment-200 dark:hover:bg-ink-800;
+  }
+
+  .btn-danger {
+    @apply btn bg-danger-500 text-white hover:bg-danger-600;
+  }
+
+  .btn-outline {
+    @apply btn border border-ink-200 text-ink-800 bg-transparent hover:bg-parchment-100 dark:border-ink-600 dark:text-parchment-100 dark:hover:bg-ink-800;
+  }
+
+  /* ─── Inputs ──────────────────────────────────────────── */
+  .input {
+    @apply w-full px-4 py-3 bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-700 rounded-lg text-ink-900 dark:text-parchment-50 placeholder:text-ink-300 dark:placeholder:text-ink-400 transition-all duration-150 focus:border-gold-400 focus:ring-2 focus:ring-gold-400/30 focus:outline-none disabled:bg-parchment-100 disabled:cursor-not-allowed disabled:dark:bg-ink-800;
+    min-height: 44px;
+  }
+
+  .input-error {
+    @apply border-danger-500 focus:border-danger-500 focus:ring-danger-500/30;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-ink-700 dark:text-parchment-200 mb-1.5;
+  }
+
+  /* ─── Badges ──────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider rounded-md border;
+  }
+
+  .badge-success {
+    @apply bg-success-50 text-success-700 border-success-100 dark:bg-success-700/20 dark:text-success-100 dark:border-success-700/40;
+  }
+
+  .badge-warning {
+    @apply bg-warning-50 text-warning-600 border-warning-100 dark:bg-warning-500/15 dark:text-warning-100 dark:border-warning-500/30;
+  }
+
+  .badge-danger {
+    @apply bg-danger-50 text-danger-700 border-danger-100 dark:bg-danger-500/15 dark:text-danger-100 dark:border-danger-500/30;
+  }
+
+  .badge-neutral {
+    @apply bg-ink-50 text-ink-700 border-ink-100 dark:bg-ink-700/40 dark:text-parchment-200 dark:border-ink-600;
+  }
+
+  .badge-gold {
+    @apply bg-gold-50 text-gold-700 border-gold-200 dark:bg-gold-400/15 dark:text-gold-200 dark:border-gold-400/30;
+  }
+
+  /* ─── Stat card  ──────────────────────────────────────── */
+  .stat-card {
+    @apply card p-6 relative overflow-hidden;
+  }
+
+  /* ─── Accent rule (for section dividers) ─────────────── */
+  .accent-rule {
+    background: linear-gradient(90deg, transparent 0%, #C8A96A 50%, transparent 100%);
+    height: 1px;
+  }
+
+  /* ─── Logo lockup ─────────────────────────────────────── */
+  .lesedi-mark {
+    @apply font-display text-2xl text-ink-900 dark:text-parchment-50 tracking-display leading-none;
+  }
+
+  /* ─── Soft texture overlay ────────────────────────────── */
+  .grain {
+    position: relative;
+  }
+
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.025 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    mix-blend-mode: multiply;
+    opacity: 0.6;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Bottom-sheet safe area insets */
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
